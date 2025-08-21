@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GO BILLS!</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #fff;
+        }
+        .go-bills {
+            font-size: 3rem;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            letter-spacing: 0.2em;
+        }
+        .blue {
+            color: #00338D;
+        }
+        .red {
+            color: #C60C30;
+        }
+    </style>
+</head>
+<body>
+    <div class="go-bills" id="goBills"></div>
+    <script>
+        const text = "GO BILLS!";
+        const colors = ["blue", "red"];
+        const container = document.getElementById("goBills");
+        container.innerHTML = text.split("").map((char, i) => {
+            if (char === " ") return "&nbsp;";
+            return `<span class="${colors[i % 2]}">${char}</span>`;
+        }).join("");
+    </script>
+</body>
+</html>
